@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #ffffff;
+  --color-surface: #f7f8fa;
+  --color-surface-hover: #f1f3f5;
+  --color-line: #e4e7ec;
+  --color-line-strong: #d0d5dd;
+  --color-ink: #18181b;
+  --color-ink-secondary: #4b5563;
+  --color-ink-muted: #6b7280;
+  --color-accent: #c74634;
+  --color-accent-hover: #ad3a29;
+  --color-accent-soft: #fdf2f0;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.prose-answer {
+  font-size: 0.96875rem;
+  line-height: 1.68;
+  color: var(--color-ink);
+}
+
+.prose-answer > :first-child {
+  margin-top: 0;
+}
+
+.prose-answer > :last-child {
+  margin-bottom: 0;
+}
+
+.prose-answer p {
+  margin: 0.75rem 0;
+}
+
+.prose-answer h1,
+.prose-answer h2,
+.prose-answer h3,
+.prose-answer h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: -0.015em;
+  margin: 1.35rem 0 0.5rem;
+}
+
+.prose-answer h2 {
+  font-size: 1.125rem;
+}
+
+.prose-answer h3 {
+  font-size: 1rem;
+}
+
+.prose-answer ul,
+.prose-answer ol {
+  margin: 0.65rem 0;
+  padding-left: 1.35rem;
+}
+
+.prose-answer ul {
+  list-style-type: disc;
+}
+
+.prose-answer ol {
+  list-style-type: decimal;
+}
+
+.prose-answer li {
+  margin: 0.35rem 0;
+  padding-left: 0.15rem;
+}
+
+.prose-answer strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.prose-answer a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(199, 70, 52, 0.35);
+  transition: text-decoration-color 150ms ease;
+}
+
+.prose-answer a:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+.prose-answer code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background-color: #f3f4f6;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
+  color: #1f2937;
+}
+
+.prose-answer pre {
+  margin: 0.85rem 0;
+  padding: 0.85rem 1rem;
+  background-color: #f7f8fa;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+
+.prose-answer pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.82rem;
+}
+
+.prose-answer blockquote {
+  margin: 0.85rem 0;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  color: var(--color-ink-secondary);
+}
+
+.prose-answer table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-answer thead th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-ink);
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--color-line-strong);
+  background-color: var(--color-surface);
+  white-space: nowrap;
+}
+
+.prose-answer tbody td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink-secondary);
+  vertical-align: top;
+}
+
+.prose-answer tbody tr:hover td {
+  background-color: #fafbfc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.stream-cursor {
+  display: inline-block;
+  width: 0.45rem;
+  height: 1.05em;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  background-color: var(--color-accent);
+  border-radius: 1px;
+  animation: blink-cursor 900ms steps(2, start) infinite;
+}
+
+@keyframes blink-cursor {
+  to {
+    opacity: 0;
+  }
+}

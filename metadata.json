@@ -1,0 +1,6 @@
+{
+  "name": "Oracle ADB Third-Party Apps Q&A",
+  "description": "AI chat assistant that answers questions directly from Oracle's Autonomous Database Third-Party Applications documentation page.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
